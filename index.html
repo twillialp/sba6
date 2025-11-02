@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBA 6</title>
+    <h1>Playing With APIs</h1>
+    <p>Note: I was getting this weird vscode error: "ECMAScript imports and exports cannot be written in a CommonJS file under 'verbatimModuleSyntax'. Adjust the 'type' field in the nearest 'package.json' to make this file an ECMAScript module, or adjust your 'verbatimModuleSyntax', 'module', and 'moduleResolution' settings in TypeScript." so I set the file verbatimModuleSyntax to true. I don't know if this will display or not, since I was on my local machine and the code still worked.</p>
+    <p>Hopefully the dummy json will appear here:</p>
+    <p id="display-data"></p>
+</head>
+<body>
+    <script>
+        const datap = document.getElementById('display-data');
+        async function getData() {
+            const response = await fetch('https://dummyjson.com/products');
+            const data = await response.json();
+            datap.innerHTML = JSON.stringify(data);
+        }
+        getData();
+    </script>
+</body>
+</html>
